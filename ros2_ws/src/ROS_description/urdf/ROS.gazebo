@@ -13,22 +13,22 @@
 
 <gazebo reference="Tire_v2__1__1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
 <gazebo reference="Tire_v2_1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
 <gazebo reference="Tire_v2__2__1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
@@ -48,22 +48,22 @@
 
 <gazebo reference="Tire_v2__1__Mirror__1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
 <gazebo reference="Tire_v2_Mirror__1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
 <gazebo reference="Tire_v2__2__Mirror__1">
   <material>Gazebo/DarkGray</material>
-  <mu1>0.2</mu1>
-  <mu2>0.2</mu2>
+  <mu1>1</mu1>
+  <mu2>1</mu2>
   <self_collide>true</self_collide>
 </gazebo>
 
@@ -89,32 +89,39 @@
 </gazebo>
 
 <gazebo>
-    <plugin filename="ign-gazebo-sensors-system" name="ign::gazebo::systems::Sensors">
-        <render_engine>ogre2</render_engine>
-    </plugin>
+  <plugin
+    filename="libignition-gazebo-sensors-system.so"
+    name="ignition::gazebo::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+  </plugin>
+</gazebo>
 
-    <plugin filename="ign-gazebo-joint-state-publisher-system" name="ign::gazebo::systems::JointStatePublisher">
-        <topic>/joint_states</topic>
-    </plugin>
+<gazebo>
+  <plugin
+    filename="libignition-gazebo-diff-drive-system.so"
+    name="ignition::gazebo::systems::DiffDrive">
+    
+    <left_joint>lf</left_joint>
+    <left_joint>lm</left_joint>
+    <left_joint>lb</left_joint>
 
-    <plugin
-        filename="ign-gazebo-diff-drive-system"
-        name="ign::gazebo::systems::DiffDrive">
-        <left_joint>lf</left_joint>
-        <left_joint>lm</left_joint>
-        <left_joint>lb</left_joint>
-        <right_joint>rf</right_joint>
-        <right_joint>rm</right_joint>
-        <right_joint>rb</right_joint>
-        <wheel_separation>0.2</wheel_separation>
-        <wheel_radius>0.05</wheel_radius>
-        <odom_publish_frequency>30</odom_publish_frequency>
-        <topic>/cmd_vel</topic>
-        <tf_topic>/tf</tf_topic>
-        <frame_id>odom</frame_id>
-        <odom_topic>odom</odom_topic>
-        <child_frame_id>base_link</child_frame_id>
-    </plugin>
+    <right_joint>rf</right_joint>
+    <right_joint>rm</right_joint>
+    <right_joint>rb</right_joint>
+    
+    <wheel_separation>1.25</wheel_separation>
+    <wheel_radius>0.3</wheel_radius>
+    
+    <odom_publish_frequency>30</odom_publish_frequency>
+    <topic>cmd_vel</topic>
+  </plugin>
+</gazebo>
+
+<gazebo>
+  <plugin
+    filename="libignition-gazebo-joint-state-publisher-system.so"
+    name="ignition::gazebo::systems::JointStatePublisher">
+  </plugin>
 </gazebo>
 
 <gazebo reference="camera_link">
