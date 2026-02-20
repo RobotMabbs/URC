@@ -36,5 +36,5 @@ rosdep install --from-paths src --ignore-src -r -y
 cd ros2_ws/src
 colcon build --symlink-install
 source install/setup.bash
-ros2 launch Rover gazebo.launch.py
+ros2 launch Rover gazebo.launch.py gz_args:="-r empty.sdf"
 ```
